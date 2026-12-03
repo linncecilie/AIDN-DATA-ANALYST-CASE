@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_application
+    columns:
+      - name: application_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_cases
+    columns:
+      - name: case_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_decision
+    columns:
+      - name: decision_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_service_assignment
+    columns:
+      - name: assignment_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_case_link
+    columns:
+      - name: case_id
+        tests:
+          - not_null
+
+  - name: stg_appeal
+    columns:
+      - name: appeal_id
+        tests:
+          - unique
+          - not_null

@@ -1,0 +1,82 @@
+# Data Analyst case
+
+## Situation
+
+A Norwegian municipality runs a *tildelingskontor*, the office that decides who receives municipal health and care services, such as home nursing or a place in a nursing home. 
+You support two people: a product manager on your team who wants feedback on a reporting table, and the municipal office leader who wants to understand where the process could improve. You decide what is worth investigating and communicating to each.
+
+
+## Data
+
+You get six tables and two lookup files.
+
+| Table | What it represents in the municipality |
+|---|---|
+| `application` | A *søknad*: one patient's request for a service, sent digitally, by letter (*Brev*) or by phone (*Telefon*) to one department. |
+| `case` | The caseworker's case file. An application, an appeal and a *revurdering* (re-evaluation, a new look at an earlier decision) each get their own case. |
+| `case_link` | Connects a case to the thing that started it. |
+| `decision` | The municipality's *vedtak* on an application: approved, rejected or put on the wait list, for one type of service. |
+| `appeal` | A *klage*: the patient disagrees with a decision. It goes to the kommune first, and then to Statsforvalteren (the state authority that handles appeals) if the kommune does not fully agree. |
+| `service_assignment` | The service arranged for the patient, with a planned and an actual start. |
+| `department.csv` | The four departments. |
+| `service_type.csv` | The eight service codes, listed below. |
+
+| Code | Service |
+|---|---|
+| T01 | Home nursing (*hjemmesykepleie*) |
+| T02 | Practical help at home (*praktisk bistand*) |
+| T03 | Safety alarm (*trygghetsalarm*) |
+| T04 | Day activity (*dagaktivitet*) |
+| T05 | Respite care (*avlastning*) |
+| T06 | Short-term stay (*korttidsopphold*) |
+| T07 | Long-term nursing home place (*langtidsopphold sykehjem*) |
+| T08 | User-controlled personal assistance (*BPA*) |
+
+The data covers the period up to the end of November 2026.
+
+## Tasks
+
+### 1. A colleague's table
+
+A product manager on the team built the table `main.service_report` (the dbt model `service_report`) with an AI tool. It shows how long people wait for a decision and how many are approved, per department and service. 
+They are interested in these metrics for their long-term team's work, and they want your opinion on it because they lack experience in data analytics.
+
+We would like to hear what you think of the table and of how it was made, and if you find any issue, how you would guide the product manager. 
+Choose whatever format suits you. You do not need to write a corrected model.
+
+### 2. Findings for the leader
+
+Choose one specific problem worth investigating in the data and present your findings to the leader of the office. Explain why it matters and what you recommend they do next. The format is up to you.
+
+## Guidelines
+
+- Make reasonable assumptions where context is missing; document them and explain how they affect your conclusions. You do not need to resolve every ambiguity before starting.
+- You can focus your investigation on one problem and your feedback to the product manager on the issues you consider most important. You are not expected to find every issue or analyze every table.
+- Show the evidence and reasoning behind your conclusions, including metric definitions, relevant data checks and limitations. Distinguish what the data shows from hypotheses that need further investigation.
+- Note what you would explore or build next with more time, such as analyses, models, metrics or tracking.
+- You may use AI tools wherever you like. We would be glad to hear how you used them, in whatever form suits you.
+- Tell us what you would do differently if this were real patient data.
+
+## Deliverables
+
+- Your work: a repository link, a zip, or whatever you used.
+- Your view on the product manager's table and how you would report to them, in the format you chose.
+- Your findings for the leader, in the format you chose.
+- Note on your main choices, any assumption you made, what you left out and why. We are also interested to know how you used AI for this project. 
+
+## Setup
+
+DuckDB, a dbt starter project and a starter notebook are ready, so you can start straight away. They are a convenience, not a requirement: use any tool you prefer, such as Python, R, Excel, another database or a BI tool. 
+
+- The six tables in DuckDB are also available as CSV files in `data/csv/`. `department.csv` and `service_type.csv` are in `data/`.
+- In DuckDB, query a table as `raw.raw.<table>`, and write `raw.raw."case"` because `case` is a reserved word.
+
+To use the ready-made setup, run these commands from this folder:
+
+```bash
+uv sync
+uv run dbt build --project-dir dbt_project --profiles-dir dbt_project
+uv run jupyter lab
+```
+
+Then open `notebooks/start_here.ipynb`. It connects to the database, reads your colleague's table and draws one chart. It closes its connection after reading, so `dbt build` can run while the notebook stays open.

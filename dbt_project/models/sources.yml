@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: raw
+    database: raw
+    schema: raw
+    tables:
+      - name: application
+      - name: case
+        identifier: case
+        quoting:
+          identifier: true
+      - name: case_link
+      - name: decision
+      - name: appeal
+      - name: service_assignment

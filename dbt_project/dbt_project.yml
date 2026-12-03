@@ -1,0 +1,11 @@
+name: case_starter
+version: "1.0.0"
+config-version: 2
+profile: case_starter
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+
+models:
+  case_starter: 
+    +materialized: table

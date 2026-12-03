@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: int_applications__processing
+    columns:
+      - name: application_id
+        tests:
+          - unique
+          - not_null
+      - name: received_date
+        tests:
+          - not_null
+      - name: conclusion_date
+        tests:
+          - not_null:
+              config:
+                where: "case_status != 'Open'"
+      - name: initial_processing_days
+        tests:
+          - not_null:
+              config:
+                where: "case_status != 'Open'"
